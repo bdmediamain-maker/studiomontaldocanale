@@ -1,0 +1,41 @@
+---
+import { DISCIPLINE } from '@/data/studio';
+import DisciplineCard from '@/components/DisciplineCard.astro';
+import SidebarLabel from '@/components/SidebarLabel.astro';
+import Reveal from '@/components/Reveal.astro';
+
+export interface Props {
+  /** heading della sezione */
+  heading?: string;
+  /** mostra la sidebar label (home) o no (pagina servizi con page-hero) */
+  withSidebar?: boolean;
+}
+const { heading = 'Quattro discipline, un solo studio', withSidebar = true } =
+  Astro.props;
+---
+
+<section id="discipline" class="border-b border-border" aria-labelledby="disc-title">
+  <div class="container-poster grid-12 gap-4 py-16 md:py-24">
+    {withSidebar && <SidebarLabel label="Discipline" square />}
+
+    <div class={withSidebar ? 'col-span-12 md:col-span-9' : 'col-span-12'}>
+      <h2
+        id="disc-title"
+        class="max-w-2xl font-display font-bold uppercase leading-[0.9] tracking-[-0.03em] text-ink"
+        style="font-size: var(--text-h2);"
+      >
+        {heading}
+      </h2>
+
+      <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {
+          DISCIPLINE.map((d, i) => (
+            <Reveal delay={i * 60} class="flex">
+              <DisciplineCard disciplina={d} />
+            </Reveal>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

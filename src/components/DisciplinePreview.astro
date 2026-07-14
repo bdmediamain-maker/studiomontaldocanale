@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { DISCIPLINE, DISCIPLINE_PREVIEW, WORKS } from '@/data/studio';
+
+/**
+ * DisciplinePreview — pannello flottante che segue il cursore quando si passa
+ * sopra le voci disciplina in /servizi. Desktop-only (hover + pointer fine).
+ *
+ * Mostra una REALIZZAZIONE reale dello studio (foto B/N estratta dal sito),
+ * abbinata per affinità visiva (vedi DISCIPLINE_PREVIEW). Didascalia = solo
+ * riferimento reale (label opera), nessun dato inventato.
+ */
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/works/*.{jpg,jpeg,png,JPG}',
+  { eager: true },
+);
+const workFor = (slug: string) => {
+  const workSlug = DISCIPLINE_PREVIEW[slug];
+  const label = WORKS.find((w) => w.slug === workSlug)?.label ?? '';
+  return { img: files[`/src/assets/works/${workSlug}.jpg`]?.default, label };
+};
+---
+
+<div
+  id="disc-preview"
+  aria-hidden="true"
+  class="pointer-events-none fixed left-0 top-0 z-40 hidden opacity-0 transition-opacity duration-300"
+>
+  {
+    DISCIPLINE.map((d) => {
+      const { img, label } = workFor(d.slug);
+      return (
+        <figure data-disc-panel={d.slug} class="hidden w-[300px]">
+          <div class="border border-ink bg-block">
+            <div class="flex items-center justify-between border-b border-on-block/15 px-4 py-2">
+              <span class="font-mono text-xs text-on-block/60">{d.index}</span>
+              <span class="eyebrow !text-on-block/60">{d.titolo}</span>
+            </div>
+            <div class="relative aspect-[4/5] overflow-hidden">
+              {img && (
+                <Image
+                  src={img}
+                  alt={`Realizzazione dello studio — ${label}`}
+                  widths={[300, 600]}
+                  sizes="300px"
+                  loading="eager"
+                  class="h-full w-full object-cover grayscale"
+                />
+              )}
+              <figcaption class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-block/85 px-3 py-2">
+                <span class="font-mono text-[0.7rem] uppercase tracking-[0.15em] text-on-block">
+                  {label}
+                </span>
+                <span class="inline-block h-2.5 w-2.5 bg-accent" aria-hidden="true" />
+              </figcaption>
+            </div>
+          </div>
+        </figure>
+      );
+    })
+  }
+</div>
+
+<script>
+  const preview = document.getElementById('disc-preview');
+  const scope = document.querySelector('[data-preview-scope]');
+
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (preview && scope && canHover) {
+    const panels = preview.querySelectorAll<HTMLElement>('[data-disc-panel]');
+    const items = scope.querySelectorAll<HTMLElement>('[data-preview-item]');
+
+    // Posizionamento diretto sul mousemove (transform = solo compositor).
+    // Niente rAF: resta fluido e non dipende dal throttling del renderer.
+    const onMove = (e: MouseEvent) => {
+      const pw = preview.offsetWidth;
+      const ph = preview.offsetHeight;
+      let x = e.clientX + 28;
+      let y = e.clientY - ph / 2;
+      // clamp entro il viewport (gutter 16px); se manca spazio a destra → sinistra
+      if (x > window.innerWidth - pw - 16) x = e.clientX - pw - 28;
+      x = Math.max(16, x);
+      y = Math.max(16, Math.min(y, window.innerHeight - ph - 16));
+      preview.style.transform = `translate(${x}px, ${y}px)`;
+    };
+
+    const show = (slug: string) => {
+      panels.forEach((p) =>
+        p.classList.toggle('hidden', p.dataset.discPanel !== slug),
+      );
+      preview.classList.remove('hidden');
+      // forza reflow prima del fade-in
+      void preview.offsetWidth;
+      preview.classList.remove('opacity-0');
+    };
+
+    const hide = () => preview.classList.add('opacity-0');
+
+    items.forEach((item) => {
+      const slug = item.dataset.disc ?? '';
+      item.addEventListener('mouseenter', (e) => {
+        show(slug);
+        onMove(e as MouseEvent);
+      });
+      item.addEventListener('mousemove', onMove);
+      item.addEventListener('mouseleave', hide);
+    });
+
+    preview.addEventListener('transitionend', () => {
+      if (preview.classList.contains('opacity-0')) preview.classList.add('hidden');
+    });
+  }
+</script>

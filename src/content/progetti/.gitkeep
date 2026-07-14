@@ -1,0 +1,4 @@
+Portfolio progetti — FASE 2 (gated).
+Aggiungere qui i .md dei progetti reali quando il cliente fornisce immagini + testi.
+Schema in src/content/config.ts (collection `progetti`).
+Finché vuota, /progetti mostra empty-state elegante (noindex).

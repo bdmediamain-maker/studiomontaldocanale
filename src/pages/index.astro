@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import DisciplineGrid from '@/components/DisciplineGrid.astro';
+import WorksGallery from '@/components/WorksGallery.astro';
+import HeritageBlock from '@/components/HeritageBlock.astro';
+import ContactSection from '@/components/ContactSection.astro';
+import { STUDIO } from '@/data/studio';
+---
+
+<BaseLayout
+  title="Home"
+  description={STUDIO.descrizioneBreve}
+  path="/"
+>
+  <Hero />
+  <DisciplineGrid />
+  <WorksGallery />
+  <HeritageBlock />
+  <ContactSection />
+</BaseLayout>

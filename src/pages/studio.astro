@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import HeritageBlock from '@/components/HeritageBlock.astro';
+import TeamGrid from '@/components/TeamGrid.astro';
+import WorksGallery from '@/components/WorksGallery.astro';
+import TodoBlock from '@/components/TodoBlock.astro';
+import SidebarLabel from '@/components/SidebarLabel.astro';
+import { STUDIO } from '@/data/studio';
+import founderPhoto from '@/assets/people/elio-montaldo.jpg';
+---
+
+<BaseLayout
+  title="Studio"
+  description={`Studio tecnico multidisciplinare a Genova, fondato nel ${STUDIO.fondazione} da ${STUDIO.fondatore.nome}. Ingegneria, architettura, geologia e topografia.`}
+  path="/studio"
+>
+  <PageHero
+    eyebrow={`Studio · Dal ${STUDIO.fondazione}`}
+    title="Una storia tecnica, dal 1956"
+    intro={STUDIO.descrizioneBreve}
+  />
+
+  <HeritageBlock />
+
+  <!-- Bio fondatore — foto REALE, testo gated -->
+  <section class="border-b border-border" aria-labelledby="founder-title">
+    <div class="container-poster grid-12 gap-4 py-16 md:py-24">
+      <SidebarLabel label="Il fondatore" square />
+      <div class="col-span-12 md:col-span-9">
+        <div class="grid gap-10 md:grid-cols-[minmax(0,1fr)_1.4fr] md:items-start">
+          <!-- Ritratto reale del fondatore -->
+          <figure class="border border-border bg-block">
+            <Image
+              src={founderPhoto}
+              alt={`${STUDIO.fondatore.nome}, fondatore dello studio`}
+              widths={[300, 460]}
+              sizes="(min-width: 768px) 33vw, 100vw"
+              class="w-full grayscale"
+            />
+            <figcaption
+              class="flex items-center justify-between border-t border-on-block/15 px-4 py-2 font-mono text-xs text-on-block/70"
+            >
+              <span>{STUDIO.fondatore.nome}</span>
+              <span>{STUDIO.fondatore.anni}</span>
+            </figcaption>
+          </figure>
+
+          <div>
+            <h2
+              id="founder-title"
+              class="font-display font-bold uppercase leading-[0.9] tracking-[-0.03em] text-ink"
+              style="font-size: var(--text-h2);"
+            >
+              {STUDIO.fondatore.nome}
+            </h2>
+            <p class="mt-4 font-mono text-sm text-muted">{STUDIO.fondatore.anni}</p>
+            <div class="mt-8">
+              <TodoBlock label="TODO-CLIENTE · biografia fondatore">
+                Testo biografico del fondatore (dalla pagina esistente
+                <span class="font-mono">ing_elio_montaldo.html</span>, non
+                estratta, o fornito dal cliente). Vedi Appendice C del brief.
+              </TodoBlock>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WorksGallery heading="Alcune realizzazioni" />
+
+  <TeamGrid />
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+/**
+ * SidebarLabel — colonna metadata (cols 1-3), sticky top-32.
+ * 12px bold #7A7A7A UPPERCASE tracking .2em + quadrato accento opzionale.
+ */
+export interface Props {
+  label: string;
+  index?: string;
+  square?: boolean;
+  class?: string;
+}
+const { label, index, square = false, class: cls = '' } = Astro.props;
+---
+
+<div class={`col-span-12 mb-6 md:col-span-3 md:mb-0 md:pr-6 lg:sticky lg:top-32 ${cls}`}>
+  <div class="flex items-center gap-3">
+    {square && <span class="inline-block h-4 w-4 bg-block" aria-hidden="true" />}
+    <span class="eyebrow">{label}</span>
+  </div>
+  {
+    index && (
+      <span class="mt-2 block font-mono text-sm text-muted">{index}</span>
+    )
+  }
+</div>

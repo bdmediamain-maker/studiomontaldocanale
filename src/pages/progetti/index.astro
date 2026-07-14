@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import WorksGallery from '@/components/WorksGallery.astro';
+import ContactSection from '@/components/ContactSection.astro';
+
+/**
+ * Progetti — mostra le REALIZZAZIONI reali dello studio (foto B/N dal sito).
+ * Le schede dettagliate (titolo, luogo, anno, disciplina, descrizione) restano
+ * FASE 2 gated via content collection `progetti` finché il cliente non le fornisce.
+ */
+const progetti = (await getCollection('progetti')).filter(
+  (p) => p.data.pubblicato,
+);
+---
+
+<BaseLayout
+  title="Progetti"
+  description="Realizzazioni dello Studio Montaldo Canale Tempesta: opere nel territorio ligure — chiese, torri, edifici direzionali e industriali."
+  path="/progetti"
+>
+  <PageHero
+    eyebrow="Progetti · Realizzazioni"
+    title="Realizzazioni"
+    intro="Una selezione di opere realizzate dallo studio nel territorio ligure. Le schede complete di ciascun progetto sono in aggiornamento."
+  />
+
+  <!-- Realizzazioni reali (foto dal sito) -->
+  <WorksGallery heading="Opere dello studio" withSidebar={false} />
+
+  <!-- Schede dettagliate — fase 2 gated -->
+  {
+    progetti.length > 0 && (
+      <section class="border-b border-border">
+        <div class="container-poster grid-12 gap-4 py-16 md:py-24">
+          <div class="col-span-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {progetti.map((p) => (
+              <article class="flex flex-col border border-border p-6">
+                <span class="font-mono text-xs uppercase tracking-wide text-muted">
+                  {p.data.disciplina} · {p.data.anno}
+                </span>
+                <h2 class="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-ink">
+                  {p.data.titolo}
+                </h2>
+                <p class="mt-1 font-mono text-xs text-muted">{p.data.luogo}</p>
+                <p class="mt-4 text-sm leading-relaxed text-text">
+                  {p.data.descrizione}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <ContactSection heading="Un progetto in mente?" />
+</BaseLayout>

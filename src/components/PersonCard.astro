@@ -1,0 +1,45 @@
+---
+import type { Disciplina } from '@/data/studio';
+import TodoBlock from '@/components/TodoBlock.astro';
+
+/**
+ * PersonCard — nome + ruolo/disciplina (reali) · foto {{TODO}} · bio {{TODO}}
+ * · email dipartimento. Stile poster: index mono, border 1px.
+ */
+export interface Props {
+  persona: Disciplina;
+}
+const { persona } = Astro.props;
+const { index, referente, ruolo, titolo, email } = persona;
+---
+
+<article class="flex flex-col border border-border">
+  <!-- Slot ritratto: placeholder marcato finché mancano le foto -->
+  <div
+    class="relative flex aspect-[4/5] items-center justify-center border-b border-border bg-[rgba(20,20,20,0.03)]"
+  >
+    <span class="absolute left-4 top-4 font-mono text-sm text-muted">{index}</span>
+    <span class="eyebrow rotate-0 select-none text-muted/60">Foto · TODO-CLIENTE</span>
+  </div>
+
+  <div class="flex flex-1 flex-col p-6">
+    <span class="font-mono text-xs uppercase tracking-wide text-muted">{titolo}</span>
+    <h3 class="mt-2 font-display text-xl font-bold uppercase tracking-tight text-ink">
+      {referente}
+    </h3>
+    <span class="text-sm text-text">{ruolo}</span>
+
+    <div class="mt-4 flex-1">
+      <TodoBlock label="TODO-CLIENTE · bio">
+        Biografia professionale da fornire.
+      </TodoBlock>
+    </div>
+
+    <a
+      href={`mailto:${email}`}
+      class="mt-6 break-all border-t border-border pt-4 font-mono text-sm text-accent-hover transition-colors duration-300 hover:text-accent"
+    >
+      {email}
+    </a>
+  </div>
+</article>

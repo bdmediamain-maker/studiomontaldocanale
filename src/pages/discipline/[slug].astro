@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ContactSection from '@/components/ContactSection.astro';
+import TodoBlock from '@/components/TodoBlock.astro';
+import SidebarLabel from '@/components/SidebarLabel.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('discipline');
+  return entries
+    .sort((a, b) => a.data.ordine - b.data.ordine)
+    .map((entry) => ({
+      params: { slug: entry.slug },
+      props: { entry },
+    }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const slug = entry.slug;
+---
+
+<BaseLayout
+  title={data.titolo}
+  description={`${data.titolo} — Studio Montaldo Canale Tempesta, Genova. Referente ${data.responsabile}. Contatta il dipartimento per una consulenza.`}
+  path={`/discipline/${slug}`}
+>
+  <PageHero
+    eyebrow={`Disciplina · ${data.index}`}
+    title={data.titolo}
+    index={data.index}
+    intro={`Referente: ${data.responsabile}`}
+  />
+
+  <!-- Descrizione — gated -->
+  <section class="border-b border-border" aria-labelledby="desc-title">
+    <div class="container-poster grid-12 gap-4 py-16 md:py-24">
+      <SidebarLabel label="Il dipartimento" square />
+      <div class="col-span-12 md:col-span-9">
+        <h2
+          id="desc-title"
+          class="max-w-2xl font-display font-bold uppercase leading-[0.9] tracking-[-0.03em] text-ink"
+          style="font-size: var(--text-h2);"
+        >
+          Competenze di {data.titolo.toLowerCase()}
+        </h2>
+
+        <div class="mt-8 max-w-2xl">
+          {
+            data.descrizione ? (
+              <p class="text-lg leading-relaxed text-text">{data.descrizione}</p>
+            ) : (
+              <TodoBlock label={`TODO-CLIENTE · descrizione ${slug}`}>
+                Descrizione del dipartimento di {data.titolo.toLowerCase()}:
+                approccio, ambiti di intervento, tipologie di committenza.
+                Fornire testo reale — nessun elenco inventato.
+              </TodoBlock>
+            )
+          }
+        </div>
+
+        <!-- Servizi — gated -->
+        <div class="mt-12">
+          <span class="eyebrow">Servizi</span>
+          {
+            data.servizi.length > 0 ? (
+              <ul class="mt-4 divide-y divide-border border-y border-border">
+                {data.servizi.map((s) => (
+                  <li class="flex items-start gap-4 py-4">
+                    <span class="mt-1 inline-block h-2.5 w-2.5 shrink-0 bg-accent" />
+                    <span class="text-base text-text">{s}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div class="mt-4 max-w-2xl">
+                <TodoBlock label={`TODO-CLIENTE · servizi ${slug}`}>
+                  Elenco puntuale dei servizi offerti dal dipartimento di{' '}
+                  {data.titolo.toLowerCase()}.
+                </TodoBlock>
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection
+    dipartimentoSlug={slug}
+    heading={`Contatta ${data.titolo}`}
+  />
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+/**
+ * Reveal — wrapper fade/translate minimale, lineare (§4).
+ * Reduced-motion safe: la logica in BaseLayout mostra subito il contenuto.
+ * `delay` in ms applica uno stagger via transition-delay.
+ */
+export interface Props {
+  as?: keyof HTMLElementTagNameMap;
+  delay?: number;
+  class?: string;
+}
+const { as: Tag = 'div', delay = 0, class: cls = '' } = Astro.props;
+---
+
+<Tag data-reveal class={cls} style={delay ? `transition-delay:${delay}ms` : undefined}>
+  <slot />
+</Tag>

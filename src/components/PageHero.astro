@@ -1,0 +1,42 @@
+---
+/**
+ * PageHero — intestazione sottopagine. Griglia 12-col, label sidebar,
+ * H1 grande. Coerente col sistema poster.
+ */
+export interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  index?: string;
+}
+const { eyebrow, title, intro, index } = Astro.props;
+---
+
+<section class="border-b border-border" aria-labelledby="page-title">
+  <div class="container-poster grid-12 gap-4 pb-16 pt-16 md:pb-20 md:pt-24">
+    <div
+      class="col-span-12 mb-6 flex items-center justify-between md:col-span-3 md:mb-0 md:flex-col md:items-start md:border-r md:border-border md:pr-6"
+    >
+      <div class="flex items-center gap-3">
+        <span class="inline-block h-4 w-4 bg-block" aria-hidden="true"></span>
+        <span class="eyebrow">{eyebrow}</span>
+      </div>
+      {index && <span class="font-mono text-sm text-muted md:mt-4">{index}</span>}
+    </div>
+
+    <div class="col-span-12 md:col-span-9">
+      <h1
+        id="page-title"
+        class="font-display font-bold uppercase leading-[0.88] tracking-[-0.03em] text-ink"
+        style="font-size: var(--text-h2);"
+      >
+        {title}
+      </h1>
+      {
+        intro && (
+          <p class="mt-8 max-w-2xl text-lg leading-relaxed text-text">{intro}</p>
+        )
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+# ════════════════════════════════════════════════════════════
+#  Netlify — Studio Montaldo Canale Tempesta
+#  Sito statico Astro 5 (nessun adapter/SSR). Deploy da Git → build → dist/
+# ════════════════════════════════════════════════════════════
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# ── Redirect 301 dai vecchi URL WebSite X5 (.html) ──────────
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/ing_elio_montaldo.html"
+  to = "/studio"
+  status = 301
+
+[[redirects]]
+  from = "/cookie-policy.html"
+  to = "/cookie-policy"
+  status = 301
+
+[[redirects]]
+  from = "/disclaimer.html"
+  to = "/disclaimer"
+  status = 301
+
+# favicon.ico legacy → PNG reale
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/favicon-32.png"
+  status = 301
+
+# ── Security headers (tutte le pagine) ──────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# ── Caching asset immutabili (hashati da Astro) ─────────────
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

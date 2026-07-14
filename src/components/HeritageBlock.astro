@@ -1,0 +1,52 @@
+---
+import { STUDIO } from '@/data/studio';
+import TodoBlock from '@/components/TodoBlock.astro';
+
+/**
+ * HeritageBlock — blocco nero #141414, testo cream. Statement "DAL 1956"
+ * + riga fondatore. Storia estesa gated ({{TODO-CLIENTE}}).
+ */
+export interface Props {
+  /** testo storico reale se fornito, altrimenti gated */
+  storia?: string | null;
+}
+const { storia = null } = Astro.props;
+---
+
+<section class="border-b border-border bg-block text-on-block" aria-labelledby="heritage-title">
+  <div class="container-poster grid-12 gap-4 py-20 md:py-28">
+    <!-- Statement grande -->
+    <div class="col-span-12 md:col-span-7">
+      <span class="eyebrow !text-on-block/50">Eredità</span>
+      <p
+        id="heritage-title"
+        class="mt-6 font-display font-bold uppercase leading-[0.85] tracking-[-0.03em]"
+        style="font-size: var(--text-h2);"
+      >
+        Dal <span class="text-accent">{STUDIO.fondazione}</span>
+      </p>
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-on-block/70">
+        Fondato da <strong class="font-semibold text-on-block"
+          >{STUDIO.fondatore.nome}</strong
+        >
+        <span class="font-mono text-sm text-on-block/50"
+          >({STUDIO.fondatore.anni})</span
+        >. Quattro generazioni di competenze tecniche sotto lo stesso tetto a {STUDIO.citta}.
+      </p>
+    </div>
+
+    <!-- Storia estesa -->
+    <div class="col-span-12 flex items-end md:col-span-5">
+      {
+        storia ? (
+          <p class="text-base leading-relaxed text-on-block/80">{storia}</p>
+        ) : (
+          <TodoBlock label="TODO-CLIENTE · storia studio" class="w-full">
+            Testo storico esteso dello studio (dalla pagina del fondatore o
+            riscritto). Vedi Appendice C del brief.
+          </TodoBlock>
+        )
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,175 @@
+---
+import { FORMSPREE_ID, DISCIPLINE } from '@/data/studio';
+
+/**
+ * ContactForm — Formspree, senza backend. Label associate, stati errore
+ * testuali, target tap ≥44px (a11y §7). Onore honeypot anti-spam.
+ * {{TODO-CLIENTE}}: impostare FORMSPREE_ID reale in src/data/studio.ts.
+ */
+const action = `https://formspree.io/f/${FORMSPREE_ID}`;
+const isPlaceholder = FORMSPREE_ID === 'YOUR_FORM_ID';
+---
+
+<form
+  action={action}
+  method="POST"
+  class="flex flex-col gap-6"
+  novalidate
+  data-contact-form
+>
+  {
+    isPlaceholder && (
+      <div
+        class="border border-dashed border-accent/60 bg-accent/[0.04] px-4 py-3 font-mono text-xs text-accent-hover"
+      >
+        ⟢ TODO-CLIENTE: sostituire FORMSPREE_ID in src/data/studio.ts per attivare l'invio.
+      </div>
+    )
+  }
+
+  <!-- Honeypot anti-bot (nascosto) -->
+  <input
+    type="text"
+    name="_gotcha"
+    tabindex="-1"
+    autocomplete="off"
+    class="hidden"
+    aria-hidden="true"
+  />
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div class="flex flex-col gap-2">
+      <label for="nome" class="eyebrow">Nome e cognome *</label>
+      <input
+        id="nome"
+        name="nome"
+        type="text"
+        required
+        autocomplete="name"
+        class="min-h-[44px] border border-border bg-transparent px-4 py-3 text-base text-ink outline-none transition-colors duration-300 focus:border-accent"
+      />
+    </div>
+    <div class="flex flex-col gap-2">
+      <label for="email" class="eyebrow">Email *</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        class="min-h-[44px] border border-border bg-transparent px-4 py-3 text-base text-ink outline-none transition-colors duration-300 focus:border-accent"
+      />
+    </div>
+  </div>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div class="flex flex-col gap-2">
+      <label for="telefono" class="eyebrow">Telefono</label>
+      <input
+        id="telefono"
+        name="telefono"
+        type="tel"
+        autocomplete="tel"
+        class="min-h-[44px] border border-border bg-transparent px-4 py-3 text-base text-ink outline-none transition-colors duration-300 focus:border-accent"
+      />
+    </div>
+    <div class="flex flex-col gap-2">
+      <label for="dipartimento" class="eyebrow">Dipartimento</label>
+      <select
+        id="dipartimento"
+        name="dipartimento"
+        class="min-h-[44px] border border-border bg-transparent px-4 py-3 text-base text-ink outline-none transition-colors duration-300 focus:border-accent"
+      >
+        <option value="">Generale</option>
+        {DISCIPLINE.map((d) => <option value={d.titolo}>{d.titolo} — {d.referente}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <label for="messaggio" class="eyebrow">Messaggio *</label>
+    <textarea
+      id="messaggio"
+      name="messaggio"
+      required
+      rows="5"
+      class="border border-border bg-transparent px-4 py-3 text-base text-ink outline-none transition-colors duration-300 focus:border-accent"
+    ></textarea>
+  </div>
+
+  <div class="flex items-start gap-3">
+    <input
+      id="privacy"
+      name="privacy"
+      type="checkbox"
+      required
+      class="mt-1 h-5 w-5 shrink-0 accent-[var(--color-accent)]"
+    />
+    <label for="privacy" class="text-sm leading-relaxed text-text">
+      Ho letto e accetto la <a
+        href="/cookie-policy"
+        class="text-accent-hover underline hover:text-accent">privacy policy</a
+      > e acconsento al trattamento dei dati. *
+    </label>
+  </div>
+
+  <p
+    data-form-status
+    class="hidden font-mono text-sm"
+    role="status"
+    aria-live="polite"
+  >
+  </p>
+
+  <button
+    type="submit"
+    class="inline-flex min-h-[52px] items-center justify-center gap-3 self-start bg-accent px-8 py-4 text-sm font-bold uppercase tracking-wider text-on-block transition-colors duration-300 hover:bg-block"
+  >
+    Invia richiesta
+    <span aria-hidden="true">→</span>
+  </button>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const status = document.querySelector<HTMLParagraphElement>('[data-form-status]');
+
+  form?.addEventListener('submit', async (e) => {
+    if (!form.action.includes('YOUR_FORM_ID')) {
+      // Formspree reale: intercetta per feedback inline
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      status?.classList.remove('hidden');
+      if (status) {
+        status.textContent = 'Invio in corso…';
+        status.style.color = 'var(--color-muted)';
+      }
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.reset();
+          if (status) {
+            status.textContent = '✓ Messaggio inviato. Ti ricontattiamo a breve.';
+            status.style.color = 'var(--color-accent)';
+          }
+        } else {
+          throw new Error('bad response');
+        }
+      } catch {
+        if (status) {
+          status.textContent =
+            '✕ Errore nell\'invio. Riprova o scrivici via email.';
+          status.style.color = '#b00020';
+        }
+      }
+    }
+    // se placeholder: submit nativo verso Formspree (fallirà con id fittizio → atteso)
+  });
+</script>

@@ -1,0 +1,40 @@
+---
+/**
+ * PosterButton — rettangolo, radius 0, 14px bold UPPERCASE tracking-wider.
+ * primary: bg accento · secondary: bg nero. Hover → nero in 0.3s lineare.
+ */
+export interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  class?: string;
+  arrow?: boolean;
+}
+const { href, variant = 'primary', class: cls = '', arrow = true } = Astro.props;
+
+const base =
+  'group inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-bold uppercase tracking-wider transition-colors duration-300';
+const styles =
+  variant === 'primary'
+    ? 'bg-accent text-on-block hover:bg-block'
+    : 'bg-block text-on-block hover:bg-accent';
+
+const external = href.startsWith('http') || href.startsWith('tel:') || href.startsWith('mailto:');
+---
+
+<a
+  href={href}
+  class={`${base} ${styles} ${cls}`}
+  {...external ? { rel: 'noopener' } : {}}
+>
+  <slot />
+  {
+    arrow && (
+      <span
+        class="transition-transform duration-300 group-hover:translate-x-1"
+        aria-hidden="true"
+      >
+        →
+      </span>
+    )
+  }
+</a>

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { STUDIO } from '@/data/studio';
+---
+
+<BaseLayout
+  title="Disclaimer"
+  description="Note legali e disclaimer dello Studio Montaldo Canale Tempesta."
+  path="/disclaimer"
+  noindex
+>
+  <PageHero eyebrow="Note legali" title="Disclaimer" />
+
+  <section class="border-b border-border">
+    <div class="container-poster grid-12 gap-4 py-16 md:py-24">
+      <div class="col-span-12 md:col-span-9 md:col-start-4">
+        <div
+          class="mb-10 border border-dashed border-accent/60 bg-accent/[0.04] px-5 py-4"
+        >
+          <span
+            class="font-mono text-[0.7rem] font-medium uppercase tracking-[0.15em] text-accent-hover"
+            >⟢ TODO-CLIENTE · revisione legale</span
+          >
+          <p class="mt-1 text-sm leading-relaxed text-text">
+            Template standard. Da sottoporre a revisione legale e da verificare
+            con la P.IVA corretta dell'Arch. Montaldo (Appendice B del brief).
+          </p>
+        </div>
+
+        <div class="prose-poster max-w-2xl space-y-6 text-text">
+          <div>
+            <h2 class="text-ink">1. Titolarità del sito</h2>
+            <p>
+              Il presente sito è di proprietà dello {STUDIO.nome}, con sede in
+              {STUDIO.sede.via}, {STUDIO.sede.cap} {STUDIO.sede.citta} ({STUDIO.sede.provincia}).
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-ink">2. Contenuti</h2>
+            <p>
+              Le informazioni pubblicate hanno finalità esclusivamente
+              informativa e non costituiscono offerta contrattuale né consulenza
+              professionale vincolante. Lo studio si riserva di modificare i
+              contenuti in qualsiasi momento senza preavviso.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-ink">3. Proprietà intellettuale</h2>
+            <p>
+              Testi, immagini, marchi e loghi presenti sul sito sono di
+              proprietà dello studio o dei rispettivi titolari. È vietata la
+              riproduzione senza autorizzazione.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-ink">4. Limitazione di responsabilità</h2>
+            <p>
+              Lo studio non risponde di eventuali danni derivanti dall'uso o
+              dall'impossibilità di utilizzo del sito o dei contenuti in esso
+              pubblicati.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-ink">5. Contatti</h2>
+            <p>
+              Per qualsiasi comunicazione:
+              <a href={`mailto:${STUDIO.emailGenerale}`} class="text-accent-hover underline"
+                >{STUDIO.emailGenerale}</a
+              > · {STUDIO.telefono.display}.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose-poster h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+  }
+  .prose-poster p {
+    line-height: 1.6;
+  }
+</style>

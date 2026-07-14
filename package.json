@@ -1,0 +1,23 @@
+{
+  "name": "studio-montaldo",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Sito vetrina Studio Montaldo Canale Tempesta — studio tecnico multidisciplinare, Genova dal 1956",
+  "scripts": {
+    "dev": "astro dev --port 3050",
+    "start": "astro dev --port 3050",
+    "build": "astro build",
+    "preview": "astro preview --port 3050",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.2.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.6",
+    "lenis": "^1.1.20",
+    "tailwindcss": "^4.0.6",
+    "typescript": "^5.7.3"
+  }
+}

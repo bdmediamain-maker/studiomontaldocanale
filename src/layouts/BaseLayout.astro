@@ -1,0 +1,167 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { STUDIO } from '@/data/studio';
+
+export interface Props {
+  title: string;
+  description: string;
+  /** path assoluto della pagina per canonical + og:url, es. "/studio" */
+  path?: string;
+  /** disattiva l'indicizzazione (pagine legali / gated) */
+  noindex?: boolean;
+}
+
+const { title, description, path = '/', noindex = false } = Astro.props;
+
+const siteUrl = 'https://www.studiomontaldocanale.com';
+const canonical = new URL(path, siteUrl).href;
+// OG image: SVG on-brand (placeholder). {{TODO-CLIENTE}}: produrre raster
+// 1200×630 (WhatsApp/Facebook non renderizzano SVG) — vedi CLAUDE.md.
+const ogImage = new URL('/og-default.svg', siteUrl).href;
+
+const fullTitle =
+  path === '/' ? `${STUDIO.nome} — Genova dal 1956` : `${title} — ${STUDIO.mark}`;
+
+// Schema.org — ProfessionalService (LocalBusiness) + foundingDate
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: STUDIO.nome,
+  description: STUDIO.descrizioneBreve,
+  url: siteUrl,
+  telephone: STUDIO.telefono.display,
+  email: STUDIO.emailGenerale,
+  foundingDate: String(STUDIO.fondazione),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: STUDIO.sede.via,
+    postalCode: STUDIO.sede.cap,
+    addressLocality: STUDIO.sede.citta,
+    addressRegion: STUDIO.sede.provincia,
+    addressCountry: STUDIO.sede.paese,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: STUDIO.sede.lat,
+    longitude: STUDIO.sede.lng,
+  },
+  areaServed: 'Genova, Liguria',
+  knowsAbout: ['Ingegneria', 'Architettura', 'Geologia', 'Topografia'],
+};
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Favicon: marchio reale MCT (da favImage.png del sito originale) -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={STUDIO.nome} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="it_IT" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Preload font display critico -->
+    <link
+      rel="preload"
+      href="/fonts/GeneralSans-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/GeneralSans-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <meta name="theme-color" content="#E3E2DE" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-block focus:text-on-block focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:uppercase focus:tracking-[0.2em]"
+    >
+      Salta al contenuto
+    </a>
+
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Smooth-scroll (Lenis) + reveal (IntersectionObserver, no GSAP).
+         Poster-modernismo = poco JS. Tutto degrada su reduced-motion. -->
+    <script>
+      import Lenis from 'lenis';
+
+      const prefersReduced = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+
+      const revealItems = document.querySelectorAll('[data-reveal]');
+
+      if (prefersReduced) {
+        // reduced-motion: nessun smooth-scroll, mostra subito tutto
+        revealItems.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        // Smooth-scroll fluido (≠ elastico, §4)
+        const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+        const raf = (time: number) => {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+
+        // Reveal minimale, lineare (§4) via IntersectionObserver (~0 KB)
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -12% 0px' },
+        );
+        revealItems.forEach((el) => io.observe(el));
+
+        // Anchor interni via Lenis (offset navbar 80px)
+        document.querySelectorAll('a[href^="#"]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            const id = a.getAttribute('href');
+            if (!id || id === '#') return;
+            const target = document.querySelector(id);
+            if (target) {
+              e.preventDefault();
+              lenis.scrollTo(target as HTMLElement, { offset: -80 });
+            }
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

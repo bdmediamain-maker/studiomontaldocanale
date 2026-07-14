@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* ════════════════════════════════════════════════════════════
+   FONT SELF-HOSTED — General Sans (Fontshare) + JetBrains Mono
+   Drop dei .woff2 in /public/fonts/. Finché mancano, il fallback
+   system-ui heavy regge il layout (vedi §4 brief).
+   ════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  /* peso 900 non presente in General Sans free → mappa su Bold */
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Bold.woff2") format("woff2");
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ════════════════════════════════════════════════════════════
+   DESIGN TOKENS — "Poster Modernist" (§4 brief)
+   ════════════════════════════════════════════════════════════ */
+@theme {
+  /* ── Base monocromatica (PROPOSTA) ────────── */
+  --color-bg: #e3e2de; /* cream — background primario */
+  --color-block: #141414; /* blocchi neri: CTA, heritage, footer */
+  --color-ink: #141414; /* testo primario — jet black */
+  --color-text: #444343; /* testo secondario / body */
+  --color-muted: #7a7a7a; /* label, index, metadata */
+  --color-border: #c7c7c7; /* divisori 1px */
+
+  /* ── Accento (ESTRATTO — brand studio) ────── */
+  --color-accent: #327097; /* UNICO accento vivido */
+  --color-accent-hover: #245470; /* -15% lum — hover + testo piccolo su cream */
+
+  /* ── Superfici su blocco / a11y ───────────── */
+  --color-on-block: #e3e2de; /* testo/UI su blocchi neri */
+  --color-focus: #327097; /* ring focus */
+
+  /* ── Tipografia ───────────────────────────── */
+  --font-display: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
+
+  /* ── Scala tipografica responsive (clamp) ─── */
+  --text-hero: clamp(3.5rem, 12vw, 11rem);
+  --text-h2: clamp(2.5rem, 7vw, 6rem);
+  --text-list: clamp(2rem, 5vw, 3.5rem);
+
+  /* ── Breakpoint default Tailwind (documentati) */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   BASE / RESET
+   ════════════════════════════════════════════════════════════ */
+@layer base {
+  * {
+    border-radius: 0 !important; /* zero radius ovunque — disciplina poster */
+  }
+
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Lenis smooth-scroll: gestito da JS; degrada su reduced-motion */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-block);
+  }
+
+  /* Focus visibile — a11y WCAG */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   UTILITIES DI SISTEMA
+   ════════════════════════════════════════════════════════════ */
+@layer components {
+  /* Label / eyebrow — .75rem bold UPPER tracking .2em */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* Container full-bleed con gutter laterale ancorato alla griglia */
+  .container-poster {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  /* Griglia 12 colonne rigida */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   MOTION — reveal minimale, lineare (§4). Reduced-motion safe.
+   ════════════════════════════════════════════════════════════ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s linear,
+    transform 0.5s linear;
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

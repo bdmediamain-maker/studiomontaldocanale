@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import { STUDIO, NAV, DISCIPLINE } from '@/data/studio';
+import logoMarkLight from '@/assets/logo/logo-mark-light.png';
+const year = 2026;
+---
+
+<footer class="bg-block text-on-block">
+  <div class="container-poster grid-12 gap-8 gap-y-12 py-16 md:py-20">
+    <!-- Brand -->
+    <div class="col-span-12 md:col-span-5">
+      <a href="/" class="inline-flex items-center gap-4" aria-label={`${STUDIO.nome} — home`}>
+        <Image
+          src={logoMarkLight}
+          alt=""
+          width={56}
+          height={56}
+          class="h-14 w-14 shrink-0"
+          aria-hidden="true"
+        />
+        <span
+          class="font-display text-2xl font-bold uppercase leading-none tracking-tight"
+          >Studio Montaldo<br />Canale Tempesta</span
+        >
+      </a>
+      <p class="mt-6 max-w-sm text-sm leading-relaxed text-on-block/70">
+        {STUDIO.descrizioneBreve}
+      </p>
+      <div class="mt-6 flex items-center gap-3">
+        <span class="inline-block h-4 w-4 bg-accent"></span>
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-on-block/60"
+          >Genova · Dal {STUDIO.fondazione}</span
+        >
+      </div>
+    </div>
+
+    <!-- Sede + contatti -->
+    <div class="col-span-6 md:col-span-3">
+      <h2 class="eyebrow !text-on-block/50">Sede</h2>
+      <address class="mt-4 not-italic text-sm leading-relaxed text-on-block/80">
+        {STUDIO.sede.via} ({STUDIO.sede.dettaglio})<br />
+        {STUDIO.sede.cap} {STUDIO.sede.citta} ({STUDIO.sede.provincia})
+      </address>
+      <div class="mt-4 space-y-1 font-mono text-sm">
+        <a
+          href={`tel:${STUDIO.telefono.href}`}
+          class="block transition-colors duration-300 hover:text-accent"
+          >{STUDIO.telefono.display}</a
+        >
+        <a
+          href={`mailto:${STUDIO.emailGenerale}`}
+          class="block break-all transition-colors duration-300 hover:text-accent"
+          >{STUDIO.emailGenerale}</a
+        >
+      </div>
+    </div>
+
+    <!-- Mappa sito -->
+    <nav class="col-span-6 md:col-span-2" aria-label="Mappa del sito">
+      <h2 class="eyebrow !text-on-block/50">Mappa</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>
+          <a href="/" class="transition-colors duration-300 hover:text-accent"
+            >Home</a
+          >
+        </li>
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="transition-colors duration-300 hover:text-accent"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Discipline -->
+    <nav class="col-span-6 md:col-span-2" aria-label="Discipline">
+      <h2 class="eyebrow !text-on-block/50">Discipline</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {
+          DISCIPLINE.map((d) => (
+            <li>
+              <a
+                href={`/discipline/${d.slug}`}
+                class="transition-colors duration-300 hover:text-accent"
+              >
+                {d.titolo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Barra legale -->
+  <div class="border-t border-on-block/15">
+    <div
+      class="container-poster flex flex-col gap-4 py-6 text-xs text-on-block/50 md:flex-row md:items-center md:justify-between"
+    >
+      <p class="font-mono">
+        © {year} {STUDIO.nome} — P.IVA 01375020995
+        <span class="text-on-block/30">· P.IVA per dipartimento in /contatti</span
+        >
+      </p>
+      <nav class="flex gap-6" aria-label="Note legali">
+        <a href="/cookie-policy" class="hover:text-accent transition-colors"
+          >Cookie Policy</a
+        >
+        <a href="/disclaimer" class="hover:text-accent transition-colors"
+          >Disclaimer</a
+        >
+      </nav>
+    </div>
+  </div>
+</footer>

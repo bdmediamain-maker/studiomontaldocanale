@@ -1,0 +1,117 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import MapEmbed from '@/components/MapEmbed.astro';
+import SidebarLabel from '@/components/SidebarLabel.astro';
+import { STUDIO, DISCIPLINE } from '@/data/studio';
+---
+
+<BaseLayout
+  title="Contatti"
+  description={`Contatta lo Studio Montaldo Canale Tempesta a Genova. ${STUDIO.sede.via}, ${STUDIO.sede.cap} ${STUDIO.sede.citta}. Tel ${STUDIO.telefono.display}.`}
+  path="/contatti"
+>
+  <PageHero
+    eyebrow="Contatti"
+    title="Scrivici"
+    intro="Raccontaci il tuo progetto: ti indirizziamo al dipartimento giusto."
+  />
+
+  <!-- Dati sede + mappa -->
+  <section class="border-b border-border" aria-labelledby="sede-title">
+    <div class="container-poster grid-12 gap-4 py-16 md:py-24">
+      <SidebarLabel label="Dove siamo" square />
+      <div class="col-span-12 md:col-span-9">
+        <div class="grid gap-10 lg:grid-cols-2">
+          <div class="space-y-6">
+            <h2 id="sede-title" class="sr-only">Sede</h2>
+            <div>
+              <span class="eyebrow">Sede</span>
+              <address class="mt-3 not-italic text-xl leading-relaxed text-ink">
+                {STUDIO.sede.via} ({STUDIO.sede.dettaglio})<br />
+                {STUDIO.sede.cap} {STUDIO.sede.citta} ({STUDIO.sede.provincia})
+              </address>
+            </div>
+            <div class="space-y-1 font-mono">
+              <a
+                href={`tel:${STUDIO.telefono.href}`}
+                class="block text-lg text-ink transition-colors duration-300 hover:text-accent"
+                >{STUDIO.telefono.display}</a
+              >
+              <a
+                href={`mailto:${STUDIO.emailGenerale}`}
+                class="block break-all text-lg text-ink transition-colors duration-300 hover:text-accent"
+                >{STUDIO.emailGenerale}</a
+              >
+            </div>
+            <p class="font-mono text-xs text-muted">
+              44°24′07″N · 8°56′18″E
+            </p>
+          </div>
+          <MapEmbed />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contatti per dipartimento -->
+  <section class="border-b border-border" aria-labelledby="dip-title">
+    <div class="container-poster grid-12 gap-4 py-16 md:py-24">
+      <SidebarLabel label="Dipartimenti" square />
+      <div class="col-span-12 md:col-span-9">
+        <h2
+          id="dip-title"
+          class="font-display font-bold uppercase leading-[0.9] tracking-[-0.03em] text-ink"
+          style="font-size: var(--text-h2);"
+        >
+          Il referente giusto
+        </h2>
+        <ul class="mt-10 grid gap-px bg-border sm:grid-cols-2">
+          {
+            DISCIPLINE.map((d) => (
+              <li class="flex flex-col gap-2 bg-bg p-6">
+                <span class="font-mono text-xs uppercase tracking-wide text-muted">
+                  {d.index} · {d.titolo}
+                </span>
+                <span class="text-lg font-bold text-ink">{d.referente}</span>
+                <span class="text-sm text-text">{d.ruolo}</span>
+                <a
+                  href={`mailto:${d.email}`}
+                  class="mt-1 break-all font-mono text-sm text-accent-hover transition-colors duration-300 hover:text-accent"
+                >
+                  {d.email}
+                </a>
+                <span class="font-mono text-xs text-muted">
+                  P.IVA {d.piva}
+                  {d.pivaVerificare && (
+                    <span class="text-accent-hover"> · da verificare</span>
+                  )}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="border-b border-border" aria-labelledby="form-title">
+    <div class="container-poster grid-12 gap-4 py-16 md:py-24">
+      <SidebarLabel label="Richiesta" square />
+      <div class="col-span-12 md:col-span-9">
+        <h2
+          id="form-title"
+          class="font-display font-bold uppercase leading-[0.9] tracking-[-0.03em] text-ink"
+          style="font-size: var(--text-h2);"
+        >
+          Invia una richiesta
+        </h2>
+        <div class="mt-10 max-w-3xl">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

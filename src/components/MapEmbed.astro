@@ -1,0 +1,36 @@
+---
+import { STUDIO } from '@/data/studio';
+
+/**
+ * MapEmbed — sede Genova. OpenStreetMap (no cookie Google, GDPR-friendly).
+ * lazy-load, senza JS di terze parti.
+ */
+const { lat, lng } = STUDIO.sede;
+const d = 0.004;
+const bbox = `${lng - d}%2C${lat - d}%2C${lng + d}%2C${lat + d}`;
+const src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lng}`;
+const link = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/${lat}/${lng}`;
+---
+
+<div class="border border-border">
+  <iframe
+    src={src}
+    title={`Mappa sede — ${STUDIO.sede.via}, ${STUDIO.sede.citta}`}
+    loading="lazy"
+    class="block h-[320px] w-full grayscale md:h-[400px]"
+    style="border:0;"
+    referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <div class="flex items-center justify-between border-t border-border px-4 py-3">
+    <span class="font-mono text-xs text-muted">
+      {STUDIO.sede.via}, {STUDIO.sede.cap} {STUDIO.sede.citta}
+    </span>
+    <a
+      href={link}
+      target="_blank"
+      rel="noopener"
+      class="font-mono text-xs uppercase tracking-wide text-accent-hover hover:text-accent"
+    >
+      Apri mappa ↗
+    </a>
+  </div>
+</div>

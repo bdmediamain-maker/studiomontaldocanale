@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PosterButton from '@/components/PosterButton.astro';
+---
+
+<BaseLayout
+  title="Pagina non trovata"
+  description="La pagina che cerchi non esiste."
+  path="/404"
+  noindex
+>
+  <section class="border-b border-border">
+    <div class="container-poster grid-12 min-h-[70vh] items-center gap-4 py-24">
+      <div class="col-span-12 md:col-span-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-block h-4 w-4 bg-block" aria-hidden="true"></span>
+          <span class="eyebrow">Errore 404</span>
+        </div>
+      </div>
+      <div class="col-span-12 md:col-span-9">
+        <p
+          class="font-display font-bold uppercase leading-[0.85] tracking-[-0.04em] text-ink"
+          style="font-size: var(--text-hero);"
+        >
+          <span class="text-accent">404</span>
+        </p>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-text">
+          La pagina che cerchi non esiste o è stata spostata.
+        </p>
+        <div class="mt-8">
+          <PosterButton href="/">Torna alla home</PosterButton>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

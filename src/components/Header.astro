@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import { STUDIO, NAV } from '@/data/studio';
+import logoMark from '@/assets/logo/logo-mark.png';
+
+const current = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? current === '/' : current.startsWith(href);
+---
+
+<header
+  class="sticky top-0 z-50 h-20 border-b border-border bg-bg/95 backdrop-blur-sm"
+>
+  <nav
+    class="container-poster grid-12 h-full items-center gap-4"
+    aria-label="Navigazione principale"
+  >
+    <!-- Cols 1-6: logo / mark -->
+    <a
+      href="/"
+      class="col-span-8 md:col-span-6 flex items-center gap-3 leading-none"
+      aria-label={`${STUDIO.nome} — home`}
+    >
+      <Image
+        src={logoMark}
+        alt=""
+        width={40}
+        height={40}
+        loading="eager"
+        class="h-9 w-9 shrink-0"
+        aria-hidden="true"
+      />
+      <span
+        class="font-display font-bold uppercase tracking-tight text-ink text-sm sm:text-base"
+      >
+        <span class="hidden sm:inline">Studio Montaldo Canale Tempesta</span>
+        <span class="sm:hidden">Studio MCT</span>
+      </span>
+      <span class="hidden lg:inline font-mono text-[0.7rem] text-muted"
+        >GENOVA · DAL 1956</span
+      >
+    </a>
+
+    <!-- Cols 7-12: nav desktop -->
+    <ul
+      class="col-span-6 hidden md:flex items-center justify-end gap-8 font-display text-sm font-medium"
+    >
+      {
+        NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="relative py-2 uppercase tracking-wide transition-colors duration-300 hover:text-accent"
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              data-active={isActive(item.href)}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Mobile: toggle -->
+    <div class="col-span-4 flex justify-end md:hidden">
+      <button
+        type="button"
+        id="menu-toggle"
+        class="flex h-10 w-10 items-center justify-center"
+        aria-label="Apri menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="relative block h-4 w-6">
+          <span
+            class="absolute left-0 top-0 h-0.5 w-6 bg-ink transition-all duration-300"
+            data-bar="top"></span>
+          <span
+            class="absolute left-0 top-[7px] h-0.5 w-6 bg-ink transition-all duration-300"
+            data-bar="mid"></span>
+          <span
+            class="absolute left-0 top-[14px] h-0.5 w-6 bg-ink transition-all duration-300"
+            data-bar="bot"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div
+    id="mobile-menu"
+    class="fixed inset-x-0 top-20 z-40 hidden border-b border-border bg-bg md:hidden"
+  >
+    <ul class="container-poster flex flex-col divide-y divide-border">
+      {
+        NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="block py-5 font-display text-2xl font-bold uppercase tracking-tight transition-colors duration-300 hover:text-accent"
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<style>
+  a[data-active='true'] {
+    color: var(--color-accent);
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const top = document.querySelector('[data-bar="top"]');
+  const mid = document.querySelector('[data-bar="mid"]');
+  const bot = document.querySelector('[data-bar="bot"]');
+
+  let open = false;
+  const setState = (state: boolean) => {
+    open = state;
+    menu?.classList.toggle('hidden', !open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Chiudi menu' : 'Apri menu');
+    top?.classList.toggle('translate-y-[7px]', open);
+    top?.classList.toggle('rotate-45', open);
+    bot?.classList.toggle('translate-y-[-7px]', open);
+    bot?.classList.toggle('-rotate-45', open);
+    mid?.classList.toggle('opacity-0', open);
+  };
+
+  toggle?.addEventListener('click', () => setState(!open));
+  menu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => setState(false)),
+  );
+</script>

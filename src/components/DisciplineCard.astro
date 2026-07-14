@@ -1,0 +1,50 @@
+---
+import type { Disciplina } from '@/data/studio';
+import TodoBlock from '@/components/TodoBlock.astro';
+
+export interface Props {
+  disciplina: Disciplina;
+  /** descrizione reale se fornita dal cliente, altrimenti gated */
+  descrizione?: string | null;
+}
+const { disciplina, descrizione = null } = Astro.props;
+const { index, titolo, referente, slug } = disciplina;
+---
+
+<a
+  href={`/discipline/${slug}`}
+  class="group flex min-h-[16rem] w-full flex-col border border-border bg-transparent p-6 transition-colors duration-300 hover:bg-[rgba(20,20,20,0.04)] md:p-8"
+>
+  <span class="font-mono text-sm text-muted">{index}</span>
+
+  <h3
+    class="mt-6 font-display text-2xl font-bold uppercase tracking-tight text-ink transition-colors duration-300 group-hover:text-accent md:text-3xl"
+  >
+    {titolo}
+  </h3>
+
+  <p class="mt-2 font-mono text-xs uppercase tracking-wide text-muted">
+    {referente}
+  </p>
+
+  <div class="mt-4 flex-1">
+    {
+      descrizione ? (
+        <p class="text-sm leading-relaxed text-text">{descrizione}</p>
+      ) : (
+        <TodoBlock label="TODO-CLIENTE · descrizione">
+          Descrizione servizi {titolo.toLowerCase()} da fornire.
+        </TodoBlock>
+      )
+    }
+  </div>
+
+  <span
+    class="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-ink transition-colors duration-300 group-hover:text-accent"
+  >
+    Scopri
+    <span class="transition-transform duration-300 group-hover:translate-x-1"
+      >→</span
+    >
+  </span>
+</a>

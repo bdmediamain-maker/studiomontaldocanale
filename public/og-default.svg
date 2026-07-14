@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#E3E2DE"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#327097"/>
+  <g font-family="'General Sans', system-ui, sans-serif" fill="#141414">
+    <text x="80" y="150" font-size="26" font-weight="700" letter-spacing="6" fill="#7A7A7A">STUDIO · DAL 1956 · GENOVA</text>
+    <text x="76" y="300" font-size="112" font-weight="700" letter-spacing="-4">INGEGNERIA</text>
+    <text x="76" y="410" font-size="112" font-weight="700" letter-spacing="-4" fill="#327097">ARCHITETTURA</text>
+    <text x="76" y="520" font-size="112" font-weight="700" letter-spacing="-4">GEOLOGIA <tspan fill="#141414">· TOPOGRAFIA</tspan></text>
+  </g>
+  <g font-family="'JetBrains Mono', monospace" fill="#444343">
+    <text x="80" y="590" font-size="22">Studio Montaldo Canale Tempesta — studiomontaldocanale.com</text>
+  </g>
+  <rect x="1108" y="470" width="40" height="40" fill="#141414"/>
+</svg>

@@ -1,0 +1,99 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { STUDIO } from '@/data/studio';
+---
+
+<BaseLayout
+  title="Cookie Policy"
+  description="Cookie policy dello Studio Montaldo Canale Tempesta."
+  path="/cookie-policy"
+  noindex
+>
+  <PageHero eyebrow="Note legali" title="Cookie Policy" />
+
+  <section class="border-b border-border">
+    <div class="container-poster grid-12 gap-4 py-16 md:py-24">
+      <div class="col-span-12 md:col-span-9 md:col-start-4">
+        <div
+          class="mb-10 border border-dashed border-accent/60 bg-accent/[0.04] px-5 py-4"
+        >
+          <span
+            class="font-mono text-[0.7rem] font-medium uppercase tracking-[0.15em] text-accent-hover"
+            >⟢ TODO-CLIENTE · revisione legale</span
+          >
+          <p class="mt-1 text-sm leading-relaxed text-text">
+            Template GDPR standard. Da sottoporre a revisione legale prima del
+            go-live e da integrare con l'elenco reale dei cookie usati.
+          </p>
+        </div>
+
+        <div class="prose-poster max-w-2xl space-y-6 text-text">
+          <div>
+            <h2 class="text-ink">1. Titolare del trattamento</h2>
+            <p>
+              {STUDIO.nome} — {STUDIO.sede.via}, {STUDIO.sede.cap}
+              {STUDIO.sede.citta} ({STUDIO.sede.provincia}). Email:
+              <a href={`mailto:${STUDIO.emailGenerale}`} class="text-accent-hover underline"
+                >{STUDIO.emailGenerale}</a
+              >.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-ink">2. Cosa sono i cookie</h2>
+            <p>
+              I cookie sono piccoli file di testo che i siti visitati inviano al
+              dispositivo dell'utente, dove vengono memorizzati per essere
+              ritrasmessi agli stessi siti alla visita successiva.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-ink">3. Cookie utilizzati da questo sito</h2>
+            <p>
+              Questo sito è statico e non utilizza cookie di profilazione. Sono
+              presenti eventuali cookie tecnici necessari al funzionamento e, se
+              attivata, la mappa interattiva di OpenStreetMap (servizio di terze
+              parti). Nessun dato viene ceduto a fini commerciali.
+            </p>
+            <p class="font-mono text-sm text-muted">
+              {'{{TODO-CLIENTE: elenco puntuale dei cookie effettivamente installati.}}'}
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-ink">4. Gestione dei cookie</h2>
+            <p>
+              L'utente può gestire o disabilitare i cookie tramite le
+              impostazioni del proprio browser.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-ink">5. Diritti dell'interessato</h2>
+            <p>
+              Ai sensi del Regolamento (UE) 2016/679 (GDPR), l'utente può
+              esercitare i diritti di accesso, rettifica, cancellazione,
+              limitazione e portabilità scrivendo al titolare del trattamento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose-poster h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+  }
+  .prose-poster p {
+    line-height: 1.6;
+  }
+</style>
