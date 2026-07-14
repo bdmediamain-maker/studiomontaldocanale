@@ -81,10 +81,13 @@
   --font-body: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
 
-  /* ── Scala tipografica responsive (clamp) ─── */
-  --text-hero: clamp(3.5rem, 12vw, 11rem);
-  --text-h2: clamp(2.5rem, 7vw, 6rem);
-  --text-list: clamp(2rem, 5vw, 3.5rem);
+  /* ── Scala tipografica responsive (clamp) ───
+     Fondo abbassato: la parola più lunga ("Architettura" ≈ 7.7em,
+     "Realizzazioni" ≈ 8.3em) deve stare nel contenitore anche a 320px
+     e nell'hero a 9 colonne del desktop. Vedi Hero.astro. */
+  --text-hero: clamp(2rem, 8vw, 7rem);
+  --text-h2: clamp(2rem, 7vw, 6rem);
+  --text-list: clamp(1.75rem, 5vw, 3.5rem);
 
   /* ── Breakpoint default Tailwind (documentati) */
   --breakpoint-sm: 640px;
